@@ -1,0 +1,211 @@
+VERİ KARŞILAŞTIRMA – TEST REHBERİ
+=================================
+
+Bu klasördeki dosyalarla aracın  bütün özelliklerini deneyebilirsiniz.
+Aşağıdaki "Beklenen sonuç" değerleri, dosyalar araca yüklenerek ölçülmüştür.
+
+  01-tek-dosya.xlsx               Tek dosya, iki sayfa (Ekim / Kasım), üstte başlık satırı
+  02-faturalar.xlsx               Fatura listesi (Dosya 1)
+  03-banka-referansli.xlsx        Banka hareketleri, fatura numaralı (Dosya 2)
+  04-banka-referanssiz.xlsx       Banka ekstresi, fatura numarası yok (Dosya 2)
+  05-faturalar-mart.xlsx          Mart faturaları (Dosya 1) – isim benzerliği, taksitli ödeme
+  06-ekstre-mart.xlsx             Mart banka ekstresi, fatura numarası yok (Dosya 2)
+  07-musteri-listesi-eski.xlsx    Müşteri listesi, eski sürüm
+  08-musteri-listesi-yeni.xlsx    Müşteri listesi, yeni sürüm
+
+Önemli: Araç ayarları tarayıcıda hatırlar. Her senaryoya başlamadan önce
+"Ayarlar" bölümünü açıp en alttaki "Kayıtlı ayarları ve notları sil"
+düğmesine basın (şablonlar silinmez). Dil olarak sağ üstten TR seçin.
+
+
+A) TEK DOSYA – 01-tek-dosya.xlsx
+--------------------------------
+1. İşlem: "İki sütunu karşılaştır". Dosyayı yükleyin.
+
+2. Başlık satırı
+   En üstte "Fatura Listesi – Ekim 2025" yazısı var; asıl başlıklar 3. satırda.
+   Beklenen sonuç: "Başlık satırı" kendiliğinden "Otomatik (3. satır)" olur
+   (üstteki yazı başlık sanılmaz). Listeden başka bir satır da seçilebilir.
+   3. adımda "Beklenen → Alınan (Tutar)" kendiliğinden gelir.
+   6 kalem: 3 eşleşti, 2 eksik ödeme, 1 fazla ödeme. Fark: −4.300,00.
+   F-3002 iki kez geçtiği için "Mükerrer" olarak işaretlenir.
+
+3. Tüm sayfalar
+   "Sayfa" listesinden "Tüm sayfalar birlikte" seçin.
+   Beklenen sonuç: 9 kalem, fark −4.800,00. Kasım sayfasında sütunların sırası
+   farklı ama değerler doğru sütunlarda. Satır numarası "Kasım 2025 · 5" gibi görünür.
+
+4. Birden fazla sütun
+   3. adımda "+ Başka bir sütunu da karşılaştır" ile ekleyin:
+     Vade → Ödeme Tarihi (Tarih)
+     Durum (Sistem) → Durum (Muhasebe) (Metin)
+   Beklenen sonuç:
+     F-3002: ödeme 7 gün geç (tarih hücresi renkli).
+     F-3102: tutar eksik, ödeme 2 gün geç, durum farklı ("Kısmi" / "Ödendi").
+     F-3004 ve F-3103: ödeme tarihi boş.
+
+5. Büyük/küçük harf
+   Ayarlar → Metinler → "Büyük/küçük harf farkını yok say" kutusunu kaldırın.
+   Beklenen sonuç: F-3001 ("Ödendi" / "ödendi") artık "Farklı" görünür. Kutuyu tekrar işaretleyin.
+
+6. Hariç tutma kuralları
+   Ayarlar → "+ Kural ekle":
+     Durum (Sistem) – eşittir – İptal
+     Beklenen – 0’dır
+   Beklenen sonuç: 2 satır (F-3005, F-3103) çıkarılır, 7 kalem kalır, fark −4.800,00.
+   Özette "Hariç tutma kuralları nedeniyle 2 satır dikkate alınmadı." yazar.
+
+7. Not ve "Çözüldü"
+   Tabloda F-3004 satırının sonundaki kutuyu işaretleyin ve bir not yazın.
+   Beklenen sonuç: satır soluklaşır, "Çözüldü" sekmesi çıkar. "Excel indir" ile
+   inen dosyada "Çözüldü" ve "Not" sütunları dolu, durum hücreleri renklidir.
+   Sayfayı kapatıp aynı dosyayı tekrar yüklediğinizde not yerinde durur.
+
+8. Arama ve özet
+   Arama kutusuna "demir" yazın: sadece Demir Gıda satırları kalır.
+   "Özet" düğmesi: müşteri başına kalem sayısı, açık kalem ve toplam fark.
+
+
+B) İKİ DOSYA, REFERANSLI – 02-faturalar.xlsx + 03-banka-referansli.xlsx
+-----------------------------------------------------------------------
+1. İşlem: "İki dosyayı karşılaştır".
+   Dosya 1: 02-faturalar.xlsx, Dosya 2: 03-banka-referansli.xlsx.
+   Referans (Fatura No) ve "Tutar → Gelen Tutar" kendiliğinden seçilir.
+   Beklenen sonuç: 14 kalem: 3 eşleşti, 2 eksik ödeme, 1 fazla ödeme, 8 inceleme gerekli.
+   Toplam fark: −26.250,00.
+     F-1002: "2 ödeme · kalan 500,00" (kısmi ödeme).
+     F-1006: faturalarda iki kez var → "Mükerrer (Dosya 1’de 2 kez)".
+     F-1004: fazla ödeme (+500,00).
+     "F 1003" ve "f-001009" yazım farkı yüzünden eşleşmez.
+
+2. Esnek eşleştirme
+   Ayarlar → Referanslar → "Esnek eşleştir".
+   Beklenen sonuç: 12 kalem. F-1003 ve F-1009 eşleşir.
+   İnceleme gerekli: F-1005, F-1007, F-1008, F-1099.
+
+3. İkinci referans sütunu
+   İki dosyada da "2. referans sütunu" olarak "Müşteri" seçin.
+   Beklenen sonuç: F-2001 iki şube için ayrı satırlar olur, ikisi de eşleşir (13 kalem).
+   Mükerrer olarak yalnızca F-1006 kalır.
+
+4. Hariç tutma kuralları
+   Durum – eşittir – İptal,  Tutar – 0’dır
+   Beklenen sonuç: 2 satır çıkarılır (F-1007, F-1008). 11 kalem, fark −24.050,00.
+   İnceleme gerekli: F-1005 (bankada yok), F-1099 (faturalarda yok).
+
+5. Tarih aralığı
+   Ayarlar → Tarih aralığı → "Sadece tarih aralığı" → Yıl: 2025 – 2025.
+   Beklenen sonuç: F-1010’un ödemesi 2026’da olduğu için aralık dışında kalır,
+   fatura "İnceleme gerekli" olur. Özette 1 satırın aralık dışında kaldığı yazar.
+   Sonra tekrar "Tüm dosya" seçin.
+
+6. Özet görünümü
+   "Özet": en büyük fark Öztürk Otomotiv (−15.000,00, mükerrer fatura),
+   ardından Çelik Mobilya (−9.800,00).
+
+7. Eksik satırları bul  (yukarıdaki ayarlar açık kalsın)
+   İşlem: "Eksik satırları bul".
+   Beklenen sonuç: Sadece Dosya 1’de F-1005, sadece Dosya 2’de F-1099.
+   "Mükerrer" sekmesinde 4 satır (F-1006 ×2, F-1002 ×2).
+
+8. Eksik satırları ekle
+   İşlem: "Eksik satırları ekle", Eklenecek dosya: Dosya 1.
+   Beklenen sonuç: F-1099 faturalara eklenir. "Ödeme Tarihi" ve "Gelen Tutar"
+   sütunları sona eklenir, "Kaynak" sütununda dosya adı yazar. Excel’de eklenen satır turuncudur.
+   İndirilen Excel, hedef dosyanın kendisidir: diğer sayfalar, başlık üstündeki satırlar ve
+   formüller aynen kalır; eksik satırlar kullanılan sayfadaki son dolu satırın altına eklenir.
+   Sürüm 2.4: Çok sayfalı dosyada doğru sayfa (diğer dosyayla ortak başlıkları olan) kendiliğinden
+   seçilir. Referans tek başına yetmiyorsa (bir teslimatta birden çok ürün) ikinci referans
+   (ör. Artikelnummer) kendiliğinden eklenir. IMEI gibi numaralar hedef sütundaki biçimde
+   (sayı/metin) yazılır. Başlığı olmayan sütunlar içeriklerine göre eşleştirilir.
+   Eklenecek dosya: Dosya 2 → bu kez F-1005 bankaya eklenir.
+
+
+C) REFERANSSIZ EŞLEŞTİRME – 02-faturalar.xlsx + 04-banka-referanssiz.xlsx
+------------------------------------------------------------------------
+Önce "Kayıtlı ayarları ve notları sil".
+1. İşlem: "İki dosyayı karşılaştır".
+   Dosya 1: 02-faturalar.xlsx, Dosya 2: 04-banka-referanssiz.xlsx.
+2. Ayarlar → Satır eşleştirme → "Tutar ve tarihe göre".
+   Tarih sütunları (Fatura Tarihi / Valör) kendiliğinden seçilir.
+   Beklenen sonuç: 6 "Önerilen eşleşme":
+     F-1001, F-1003, F-1006 (iki faturadan biri), F-2001 (iki şube), F-1009.
+   Bankada eşleşmeyenler:
+     EFT DEMIR GIDA 2.000 ve 2.300 (kısmi ödemeler, referans olmadan birleştirilemez)
+     AKSOY LOJISTIK 3.600 (tutar faturadan farklı)
+     HESAP ISLETIM UCRETI 12,50
+     POLAT GIDA 8.900 (faturadan 38 gün sonra, 30 günlük pencerenin dışında)
+3. "Referanssız eşleştirmede tarih aralığı (gün)" değerini 45 yapın.
+   Beklenen sonuç: POLAT GIDA da F-1010 ile eşleşir (7 önerilen eşleşme).
+
+
+E) AKILLI ÖNERİLER VE ELLE EŞLEŞTİRME – 05-faturalar-mart.xlsx + 06-ekstre-mart.xlsx
+------------------------------------------------------------------------------------
+Önce "Kayıtlı ayarları ve notları sil".
+1. İşlem: "İki dosyayı karşılaştır". Dosya 1: 05-faturalar-mart.xlsx, Dosya 2: 06-ekstre-mart.xlsx.
+2. Ayarlar → Satır eşleştirme → "Tutar ve tarihe göre".
+   Beklenen sonuç:
+     M-101 ↔ HAVALE YILMAZ INSAAT ve M-102 ↔ DEMIR GIDA ODEME.
+       (İki fatura da 1.000,00. Tarihe bakılsaydı ters eşleşirdi; açıklamadaki isim
+        doğru faturayı seçtirir.)
+     M-103 ↔ KAYA TEKSTIL TAKSIT 1 + TAKSIT 2 (1.200 + 1.800 = 3.000, "2 ödeme").
+       Özette "1 fatura, toplamı tutan birden fazla ödemeyle eşleştirildi" yazar.
+     M-105 ↔ AKSOY LOJISTIK.
+     M-104 (Şahin Market, 1.500) eşleşmez, çünkü bankada 1.450 gelmiş.
+3. Öneriyi reddetme
+   M-101 satırındaki "Reddet"e basın.
+   Beklenen sonuç: M-101 ve HAVALE YILMAZ INSAAT tekrar "İnceleme gerekli" olur, özette
+   "1 öneri reddedildi" ve "Reddetmeleri geri al" çıkar. "Reddetmeleri geri al"a basın.
+4. Elle eşleştirme
+   M-104 satırındaki "Eşleştir …" listesinden "SAHIN MARKET · 1.450,00" seçin.
+   Beklenen sonuç: Satır "Elle eşleştirildi" olur, durumu "Eksik ödeme", fark −50,00.
+   "Ayır" ile eşleştirme geri alınır.
+   Kararlar (reddetme / elle eşleştirme) tarayıcıda saklanır ve Excel’e yazılır.
+
+
+F) SÜRÜMLERİ KARŞILAŞTIR – 07-musteri-listesi-eski.xlsx + 08-musteri-listesi-yeni.xlsx
+------------------------------------------------------------------------------------
+1. İşlem: "Sürümleri karşılaştır". Dosya 1 (eski sürüm): 07, Dosya 2 (yeni sürüm): 08.
+   Referans olarak iki dosyada da "Müşteri No" seçilir (yeni dosyada sütun sırası farklı).
+   Beklenen sonuç: 2 değişti, 1 yeni, 1 silindi. 5 sütun karşılaştırıldı.
+     K-002: Tarife O2 Free S → O2 Free L, Aylık Ücret 19,99 → 39,99
+     K-005: Durum Askıda → Aktif
+     K-006 yeni (Fatma Çelik), K-004 silindi (Deniz Aksoy)
+     "Bölge" sütunu yalnızca yeni sürümde var (özette yazar).
+2. "Excel indir": 3 sayfa – Değişiklikler, Yeni sürüm (değişen hücreler sarı, yeni satır yeşil),
+   Silinen satırlar.
+3. Ayarlar → Tolerans 20 yapın: K-002’de sadece Tarife değişikliği kalır.
+
+
+G) ŞABLON, ÇALIŞMA DOSYASI VE RAPOR
+-----------------------------------
+1. Şablon
+   B senaryosunun ayarlarını yaptıktan sonra Ayarlar → Şablonlar → ad yazın
+   (ör. "Banka mutabakatı") → "Şablon olarak kaydet".
+   "Kayıtlı ayarları ve notları sil"e basın, dosyaları yeniden yükleyin, şablonu seçip "Uygula".
+   Beklenen sonuç: İşlem, sütunlar, kurallar ve ayarlar geri gelir; "Şablon uygulandı: …
+   sütundan … tanesi bulundu" yazar. Şablon, sütun adlarına göre çalıştığı için
+   sütun sırası farklı başka dosyalara da uygulanabilir.
+2. Çalışma dosyası (iş arkadaşına devretme)
+   Birkaç satıra not yazıp "Çözüldü" işaretleyin, bir eşleştirmeyi elle yapın.
+   Ayarlar → "Çalışmayı kaydet": küçük bir .json dosyası iner (Excel verileri içinde yoktur).
+   "Kayıtlı ayarları ve notları sil" → "Çalışma dosyası aç" ile bu dosyayı seçin →
+   aynı Excel dosyalarını yükleyin.
+   Beklenen sonuç: Notlar, "Çözüldü" işaretleri, elle eşleştirmeler ve ayarlar geri gelir.
+3. Rapor
+   Sonuç ekranında "Rapor": yeni bir sekmede yazdırılabilir rapor açılır
+   (işlem, dosyalar, ayarlar, özet ve tablo). "Yazdır / PDF olarak kaydet" ile PDF alınabilir.
+
+
+D) GENEL
+--------
+- Dil: Sağ üstten DE / EN / TR. Örnek dosyalar Türkçe başlıklı olsa da her dilde çalışır.
+- Tema: Dil düğmelerinin solundaki ☀ / ☾ düğmesi koyu ve açık tema arasında geçiş yapar. Seçim hatırlanır ("Kayıtlı ayarları sil" ile de silinmez). Rapor ve Excel çıktıları her zaman açık renklidir.
+- IMEI / SUB-ID: "İki dosyayı karşılaştır" seçin, Dosya 1'de referans olarak IMEI sütununu seçin
+  (Dosya 2 kendiliğinden eşleşir), 3. adımda SUB-ID ↔ SUB-ID ekleyin. Kimlik sütunları metin
+  olarak karşılaştırılır. Başlığı olmayan sütunlar "Spalte J ≈ IMEINummer" gibi gösterilir.
+- İnternet gerekmez: Araç dosyası (Vergleichstool.html) internet olmadan da çalışır.
+- Excel/CSV: Her sonuç ekranından "Excel indir" ve "CSV" ile indirilebilir.
+- Sürüm: Sayfanın en altında yazar.
+
+
